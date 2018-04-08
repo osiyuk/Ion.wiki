@@ -25,10 +25,10 @@ NAME and KEYWORD tokens parsed together, the difference is if the name is presen
 
 The only left is operator tokens, there are several groups of them, for example:
 
-    INC = '+' '+'
+    INC = '++'
     MUL = '*'
-    MUL_ASSIGN = '*' '='
-    LOGICAL_AND = '&' '&'
-    RSHIFT = '>' '>'
+    MUL_ASSIGN = '*='
+    LOGICAL_AND = '&&'
+    RSHIFT = '>>'
 
 More operators, details and test are available in [lex.c](https://github.com/osiyuk/Ion/blob/master/lexing.h) itself.
