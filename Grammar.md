@@ -1,0 +1,23 @@
+***Ion syntax***
+
+Like C language, program written in Ion composed of declarations, statements and expressions. While [C grammar](https://cs.wmich.edu/~gupta/teaching/cs4850/sumII06/The%20syntax%20of%20C%20in%20Backus-Naur%20form.htm) is written in a _left recursive_ manner for parser generators, Ion grammar will be written for hand-written LL(1) parser.
+
+Thanks to [Lexer](Lexer), the parser will operate on rich terminals.
+
+***Expressions***
+
+For expression parser construction will be used precedence climbing method, so we use operator precedence table.
+
+    expression = {UNARY_OPERATOR} operand_expression {POSTFIX_OPERATOR} {postfix_expression} {OPERATOR expression}
+    operand_expression = constant_literal | compound_literal | sizeof_expression | cast_expression
+    postfix_expression = '[' expression ']' | '(' expression_list ')' | '.' NAME | '->' NAME
+    constant_literal = NAME | INT | FLOAT | STR
+    compound_literal = [typespec] '{' expression_list '}'
+    sizeof_expression = 'sizeof' '(:' type ')' | 'sizeof' '(' expression ')
+    cast_expression = 'cast' '(' type ')' expression
+    typespec = NAME | '(:' type ')'
+    type = base_type {'*' | '[' [expression] ']'}
+    base_type = NAME | func_type
+    func_type = 'func' '(' [type_list] ')' [':' type]
+    type_list = type {',' type}
+    expression_list = expression {',' expression}
