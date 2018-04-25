@@ -1,8 +1,6 @@
 ***Ion syntax***
 
-Like C language, program written in Ion composed of declarations, statements and expressions. While [C grammar](https://cs.wmich.edu/~gupta/teaching/cs4850/sumII06/The%20syntax%20of%20C%20in%20Backus-Naur%20form.htm) is written in a _left recursive_ manner for parser generators, Ion grammar will be written for hand-written LL(1) parser.
-
-Thanks to [Lexer](Lexer), the parser will operate on rich terminals.
+Like C language, program written in Ion composed of declarations, statements and expressions. While [C grammar](https://cs.wmich.edu/~gupta/teaching/cs4850/sumII06/The%20syntax%20of%20C%20in%20Backus-Naur%20form.htm) is written in a _left recursive_ manner for parser generators, Ion grammar has less importance, because parser is hand-written LL(1). So, grammar for Ion is purely informative and can differ from the real parser.
 
 ***Expressions***
 
