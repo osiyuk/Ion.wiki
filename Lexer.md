@@ -31,4 +31,4 @@ The only left is operator tokens, there are several groups of them, for example:
     LOGICAL_AND = '&&'
     RSHIFT = '>>'
 
-More operators, details and tests are available in [lex.c](https://github.com/osiyuk/Ion/blob/master/lexing.h) itself.
+More operators, details and tests are available in [lex.c](https://github.com/osiyuk/Ion/blob/master/lexer.h) itself.
