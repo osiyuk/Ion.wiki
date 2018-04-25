@@ -14,8 +14,13 @@ Expression parser uses precedence climbing method for binary operators. Operator
             | 'sizeof' '(' ( ':' type | expr ) ')'
             | 'cast' '(' type ')' expr
 
+    postfix = POSTFIX_OPERATOR
+            | '.' NAME
+            | '[' expr ']'
+            | '(' [ expr_list ] ')'
+
     unary = PREFIX_OPERATOR unary
-          | operand { ( POSTFIX_OPERATOR | '(' expr_list ')' | '[' expr ']' | '.' NAME ) }
+          | operand { postfix }
 
     binary(q) = unary { BINARY_OPERATOR ( binary(q+1) | unary ) }
 
