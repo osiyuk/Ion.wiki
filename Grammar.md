@@ -29,3 +29,17 @@ Expression parser uses precedence climbing method for binary operators. Operator
     expr = ternary
 
     expr_list = expr { ',' expr }
+
+***Type specifiers***
+
+    basetype = '(' type ')'
+             | NAME
+             | 'func' '(' [ type_list ] ')' [ ':' type ]
+
+    type_modifier = 'const'
+                  | '*'
+                  | '[' [ expr ] ']'
+
+    type = basetype { type_modifier }
+
+    type_list = type { ',' type }
