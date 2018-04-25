@@ -4,7 +4,7 @@ Like C language, program written in Ion composed of declarations, statements and
 
 ***Expressions***
 
-Expression parser uses precedence climbing method for binary operators. Operator precedence is hard-coded in procedure and can easily be changed over time.
+Expression parser uses precedence climbing method for binary operators. Operator precedence is [hard-coded](https://github.com/osiyuk/Ion/blob/f8250f5abf57020a56746e1d172ed5b539752144/parser.h#L126) in procedure and can easily be changed over time.
 
     operand = '(' expr ')'
             | NAME
