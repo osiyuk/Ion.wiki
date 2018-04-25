@@ -22,19 +22,3 @@ Expression parser uses precedence climbing method for binary operators. Operator
     ternary = binary(1) [ '?' binary(1) ':' ternary ]
 
     expr = ternary
-
-For expression parser construction will be used precedence climbing method, so we use operator precedence table.
-
-    expression = {UNARY_OPERATOR} operand_expression {POSTFIX_OPERATOR} {postfix_expression} {OPERATOR expression}
-    operand_expression = constant_literal | compound_literal | sizeof_expression | cast_expression
-    postfix_expression = '[' expression ']' | '(' expression_list ')' | '.' NAME | '->' NAME
-    constant_literal = NAME | INT | FLOAT | STR
-    compound_literal = [typespec] '{' expression_list '}'
-    sizeof_expression = 'sizeof' '(:' type ')' | 'sizeof' '(' expression ')
-    cast_expression = 'cast' '(' type ')' expression
-    typespec = NAME | '(:' type ')'
-    type = base_type {'*' | '[' [expression] ']'}
-    base_type = NAME | func_type
-    func_type = 'func' '(' [type_list] ')' [':' type]
-    type_list = type {',' type}
-    expression_list = expression {',' expression}
