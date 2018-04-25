@@ -27,3 +27,5 @@ Expression parser uses precedence climbing method for binary operators. Operator
     ternary = binary(1) [ '?' binary(1) ':' ternary ]
 
     expr = ternary
+
+    expr_list = expr { ',' expr }
