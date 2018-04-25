@@ -4,6 +4,16 @@ Like C language, program written in Ion composed of declarations, statements and
 
 ***Expressions***
 
+Expression parser uses precedence climbing method for binary operators. Operator precedence is hard-coded in procedure and can easily be changed over time.
+
+    operand = '(' expr ')'
+            | NAME
+            | INT
+            | FLOAT
+            | STR
+            | 'sizeof' '(' ( ':' type | expr ) ')'
+            | 'cast' '(' type ')' expr
+
 For expression parser construction will be used precedence climbing method, so we use operator precedence table.
 
     expression = {UNARY_OPERATOR} operand_expression {POSTFIX_OPERATOR} {postfix_expression} {OPERATOR expression}
