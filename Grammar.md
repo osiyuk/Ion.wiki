@@ -17,6 +17,12 @@ Expression parser uses precedence climbing method for binary operators. Operator
     unary = PREFIX_OPERATOR unary
           | operand { ( POSTFIX_OPERATOR | '(' expr_list ')' | '[' expr ']' | '.' NAME ) }
 
+    binary(q) = unary { BINARY_OPERATOR ( binary(q+1) | unary ) }
+
+    ternary = binary(1) [ '?' binary(1) ':' ternary ]
+
+    expr = ternary
+
 For expression parser construction will be used precedence climbing method, so we use operator precedence table.
 
     expression = {UNARY_OPERATOR} operand_expression {POSTFIX_OPERATOR} {postfix_expression} {OPERATOR expression}
