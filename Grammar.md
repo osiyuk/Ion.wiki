@@ -22,9 +22,9 @@ Expression parser uses precedence climbing method for binary operators. Operator
     unary = PREFIX_OPERATOR unary
           | operand { postfix }
 
-    binary(q) = unary { BINARY_OPERATOR ( binary(q+1) | unary ) }
+    binary(q) = unary { BINARY_OPERATOR ( unary | binary(HIGHEST_PRECEDENCE) ) }
 
-    ternary = binary(1) [ '?' binary(1) ':' ternary ]
+    ternary = binary(HIGHEST_PRECEDENCE) [ '?' binary(HIGHEST_PRECEDENCE) ':' ternary ]
 
     expr = ternary
 
