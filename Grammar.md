@@ -43,3 +43,22 @@ Expression parser uses precedence climbing method for binary operators. Operator
     type = basetype { type_modifier }
 
     type_list = type { ',' type }
+
+***Statements***
+
+Statement is lexical unit that cannot appear in expression context.
+
+    stmt = 'break'
+         | 'continue'
+         | 'return' expr
+         | 'if' '(' expr ')' stmt [ 'else' stmt ]
+         | 'while' '(' expr ')' stmt
+         | 'do' stmt 'while' '(' expr ')'
+         | 'for' '(' [ stmt_list ] ';' [ expr ] ';' [ stmt_list ] ')' stmt
+         | 'switch' '(' expr ')' '{' { switch_case } '}'
+         | '{' { stmt } '}'
+         | expr { ASSIGN_OPERATOR expr }
+
+    stmt_list = stmt { ',' stmt }
+
+    switch_case = ( 'case' expr | 'default' ) ':' { stmt }
