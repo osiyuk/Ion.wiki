@@ -62,3 +62,13 @@ Statement is lexical unit that cannot appear in expression context.
     stmt_list = stmt { ',' stmt }
 
     switch_case = ( 'case' expr | 'default' ) ':' { stmt }
+
+***Declarations***
+
+There are no such thing as _Declarations vs. Definitions_, because declarations is order-independent, you do not need definition thing. If you declare function, you provide it with body of statements, if you declare new type, you can use as a base type, that will be declared later or even in different file.
+
+    decl = 'typedef'
+         | 'enum'
+         | 'struct'
+         | 'union'
+         | 'union'
