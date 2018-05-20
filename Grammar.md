@@ -65,10 +65,23 @@ Statement is lexical unit that cannot appear in expression context.
 
 ***Declarations***
 
-There are no such thing as _Declarations vs. Definitions_, because declarations is order-independent, you do not need definition thing. If you declare function, you provide it with body of statements, if you declare new type, you can use as a base type, that will be declared later or even in different file.
+There are no such thing as _Declaration vs. Definition_, because declarations is order-independent, you do not need definition thing. If you declare function, you provide its body, if you declare new type, you can use as a base type, that will be declared later or even in different file.
 
-    decl = 'typedef'
-         | 'enum'
-         | 'struct'
-         | 'union'
-         | 'union'
+    decl = 'typedef' NAME '=' type
+         | 'enum' NAME '{' enum_items '}'
+         | 'struct' aggregate_decl
+         | 'union' aggregate_decl
+         | 'const' NAME '=' expr
+         | 'var' var_decl
+         | 'func' func_decl
+
+    enum_items = enum_item { [ ',' ] enum_item } [ ',' ]
+    enum_item = NAME [ '=' expr ]
+
+    aggregate_decl = NAME '{' { NAME ':' type } '}'
+
+    var_decl = NAME ( '=' expr | ':' type [ '=' expr ] )
+
+    func_decl = NAME '(' [ func_param_list ] ')' [ ':' type ] '{' { stmt } '}'
+    func_param_list = func_param { ',' func_param }
+    func_param = NAME ':' type
