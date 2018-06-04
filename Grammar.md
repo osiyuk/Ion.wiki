@@ -24,9 +24,7 @@ Expression parser uses precedence climbing method for binary operators. Operator
 
     binary(q) = unary { BINARY_OPERATOR ( unary | binary(HIGHEST_PRECEDENCE) ) }
 
-    ternary = binary(HIGHEST_PRECEDENCE) [ '?' binary(HIGHEST_PRECEDENCE) ':' ternary ]
-
-    expr = ternary { ASSIGN_OPERATOR expr }
+    expr = binary(HIGHEST_PRECEDENCE) [ ASSIGN_OPERATOR expr ] [ '?' binary(HIGHEST_PRECEDENCE) ':' expr ]
 
     expr_list = expr { ',' expr }
 
@@ -54,12 +52,10 @@ Statement is lexical unit that cannot appear in expression context.
          | 'if' '(' expr ')' stmt [ 'else' stmt ]
          | 'while' '(' expr ')' stmt
          | 'do' stmt 'while' '(' expr ')'
-         | 'for' '(' [ stmt_list ] ';' [ expr ] ';' [ stmt_list ] ')' stmt
+         | 'for' '(' [ expr ] ';' [ expr ] ';' [ expr ] ')' stmt
          | 'switch' '(' expr ')' '{' { switch_case } '}'
          | '{' { stmt } '}'
          | expr
-
-    stmt_list = stmt { ',' stmt }
 
     switch_case = ( 'case' expr | 'default' ) ':' { stmt }
 
